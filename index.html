@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -1238,6 +1238,25 @@ html.is-board{ scroll-snap-type:none; }
 .stage-frame[data-ar="9x16"] .stage-box{
   height:clamp(300px,52vh,540px); width:auto; aspect-ratio:9/16; max-width:100%;
 }
+.stage-box > video{
+  position:absolute; inset:0; display:block;
+  width:100%; height:100%; background:#000;
+  object-fit:contain;
+}
+.stage-box[data-has-video="true"]{ background:#000; }
+.stage-box[data-fallback="true"]{
+  background-size:cover; background-position:center; background-repeat:no-repeat;
+}
+.stage-box[data-fallback="true"]::after{
+  content:""; position:absolute; inset:0; background:rgba(18,15,12,.72);
+}
+.stage-box[data-fallback="true"] .stage-empty{ position:relative; z-index:2; }
+.stage-box[data-fallback="true"] .stage-empty span{
+  display:inline-block; padding:7px 13px;
+  background:rgba(18,15,12,.78);
+  border:1px solid rgba(243,234,218,.3);
+  color:rgba(243,234,218,.95); letter-spacing:.1em;
+}
 .stage-empty{ text-align:center; }
 .stage-play{
   display:grid; place-items:center;
@@ -1266,7 +1285,7 @@ html.is-board{ scroll-snap-type:none; }
   font-size:9.5px; line-height:1.75; color:var(--dim2);
 }
 
-/* ---------- 速览板块（给评委的一页） ---------- */
+/* ---------- 速览板块（豫剧入门） ---------- */
 .brief-grid{
   display:grid; grid-template-columns:1fr 1fr; gap:8px;
   margin:clamp(18px,3vh,26px) 0 0;
@@ -1352,8 +1371,7 @@ html.is-board{ scroll-snap-type:none; }
   -webkit-tap-highlight-color:transparent;
 }
 .remarks-send:hover{ background:var(--acc); color:var(--paper); }
-.remarks-tip,.remarks-note{ font-size:9px; letter-spacing:.1em; color:var(--dim2); opacity:.85; }
-.remarks-note{ margin:8px 0 0; line-height:1.7; }
+.remarks-tip{ font-size:9px; letter-spacing:.1em; color:var(--dim2); opacity:.85; }
 .remarks-fb{ margin:0; min-height:1.6em; font-size:10px; line-height:1.7; color:var(--acc); }
 .remarks-list{ list-style:none; margin:8px 0 0; padding:0; }
 .remarks-list li{
@@ -1375,8 +1393,23 @@ html.is-board{ scroll-snap-type:none; }
   -webkit-tap-highlight-color:transparent;
 }
 .remarks-del:hover{ color:var(--acc); opacity:1; }
+.remarks-list .remarks-like{
+  margin-top:5px; appearance:none; border:0; background:transparent; cursor:pointer;
+  display:inline-block; padding:2px 0;
+  font-family:var(--sans); font-size:9.5px; letter-spacing:.08em;
+  color:var(--dim2); opacity:.72; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:color .25s, opacity .25s;
+}
+.remarks-list .remarks-like:hover{ color:var(--acc); opacity:1; }
+.remarks-list .remarks-like[data-on="1"]{ color:var(--acc); opacity:1; }
+.remarks-list p .at{ color:var(--acc); opacity:.9; }
 .remarks-empty{ padding:12px 0 4px; font-size:10.5px; line-height:1.7; color:var(--dim2); }
 .remarks-empty[hidden]{ display:none; }
+.remarks-state{ font-size:9px; letter-spacing:.1em; color:var(--dim2); opacity:.7; }
+.remarks-state[data-state="online"]{ color:var(--acc); opacity:.9; }
+.remarks-state[data-state="offline"]{ opacity:.55; }
+.remarks-state[data-state="local"]{ opacity:.45; }
 .remarks-foot{
   display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
   margin-top:10px; padding-top:10px; border-top:1px solid var(--hair);
@@ -1466,7 +1499,7 @@ html.reveal [data-reveal].in{ opacity:1; transform:none; }
     backdrop-filter:blur(10px);
     -webkit-backdrop-filter:blur(10px);
   }
-  html[data-theme="dark"] .pager{ background:rgba(18,15,12,.6); }
+  html[data-theme="dark"] .pager{ background:rgba(18,15,12,.72); }
   .pager a{ gap:0; }
   .pager a .t{ display:none; }
   .pager a .dot{ width:12px; height:2px; }
@@ -1785,7 +1818,7 @@ html.is-wx .wx-tip{ display:flex; }
         </blockquote>
 
         <p class="cover-stmt" data-reveal>
-          八屏，读完一个剧种。<br>戴上耳机，效果更好。
+          八屏，读完一个剧种。
         </p>
 
         <p class="open-row" data-reveal>
@@ -2077,13 +2110,13 @@ html.is-wx .wx-tip{ display:flex; }
     <h2 class="display" data-reveal>先别划走，<br>听一段</h2>
 
     <p class="lede" data-reveal>
-      这一段录音，是整页里唯一会出声的东西。一段完整的唱，没剪、没修。
+      一段完整的唱，一口气下来，没剪、没修。《朝阳沟》是 1958 年的现代戏，两个亲家母坐在一条板凳上，把家常话唱成了戏。
     </p>
 
     <div class="player" data-player data-audio-src="audio.mp3" data-reveal>
       <div class="player-h">
-        <b>档案试听<span class="phsep" aria-hidden="true"></span><em>原声选段</em></b>
-        <span>内嵌音频 · 离线可听</span>
+        <b>档案试听<span class="phsep" aria-hidden="true"></span><em>《朝阳沟》选段</em></b>
+        <span>「亲家母你坐下」· 未剪辑</span>
       </div>
 
       <div class="player-main">
@@ -2112,56 +2145,56 @@ html.is-wx .wx-tip{ display:flex; }
           <span class="pd" aria-hidden="true"></span>循环本段
         </button>
         <button class="ptool" type="button" data-speed aria-label="切换播放速度">1×</button>
-        <span class="ptool-note">慢放，咬字更清楚</span>
+        <span class="ptool-note">0.5× 慢放</span>
       </div>
 
       <audio class="pfallback" data-pfallback controls preload="none" hidden></audio>
     </div>
 
-    <p class="note" data-pnote>录音由团队提供，与页面同目录（audio.mp3）；首次播放需联网，之后走浏览器缓存。iPhone 与微信内置浏览器需手动点按播放。</p>
+    <p class="note" data-pnote>《朝阳沟》1958 年由河南豫剧院三团首演，写的是城里姑娘银环下乡落户的事。「亲家母你坐下」是全剧最家常的一段对唱。</p>
 
     <p class="pull pull--light" data-reveal>“声音有根。”</p>
   </div>
 </section>
 
-<!-- ============ 07 传承 ============ -->
-<section class="page" id="p7" data-theme="light" aria-label="传承">
+<!-- ============ 07 看戏 ============ -->
+<section class="page" id="p7" data-theme="light" aria-label="看戏">
   <div class="pnum" aria-hidden="true">07</div>
 
   <div class="wrap">
-    <p class="kicker" data-reveal><b>07</b><span class="rule"></span>传承<span class="rule"></span>三重困境</p>
+    <p class="kicker" data-reveal><b>07</b><span class="rule"></span>看戏<span class="rule"></span>三重门道</p>
 
-    <h2 class="display" data-reveal>戏还在唱，<br>只是接不住</h2>
+    <h2 class="display" data-reveal>一台戏，<br>看三样东西</h2>
 
     <p class="lede" data-reveal>
-      豫剧不是“没人唱”，是“接不住”。三道坎横在内容与受众之间——点开每一道，看我们的解法。
+      看懂一场豫剧，其实只要抓住三样：戏文讲什么、身上怎么演、台上怎么摆。点开每一道，看门道。
     </p>
 
     <ol class="breaks" data-reveal>
       <li>
         <button class="brk" type="button" data-brk aria-expanded="false">
-          <b>知</b><span>认知模糊：只闻其名，说不清“替父从军”为何动人，也分不清板式与行当。</span>
+          <b>知</b><span>戏文：一句唱词里装着人物身世。先知道她为什么替父从军，才听得懂那份憋屈。</span>
         </button>
-        <div class="brk-more"><p><b>解法</b>　降门槛：数字人“豫小传”把剧目源流、板式行当与“替父从军”的家国情怀，拆成一两分钟就能听懂的小知识。</p></div>
+        <div class="brk-more"><p><b>门道</b>　豫剧唱词多用七字句、十字句，一板一眼往下走。《朝阳沟》里的对唱，就是靠这个把家常话唱成了戏。</p></div>
       </li>
       <li>
         <button class="brk" type="button" data-brk aria-expanded="false">
-          <b>形</b><span>形式单一：整本大戏、长段录音与图文解说，跟不上移动端的节奏；好唱腔还没抓人就被划走。</span>
+          <b>形</b><span>身上：水袖、台步、亮相都是话。一个转身，就把千军万马走完了。</span>
         </button>
-        <div class="brk-more"><p><b>解法</b>　补形式：把“替父从军”写成现代情感向分镜，用国产 AIGC 生成 15 秒竖屏短片，专为信息流而生。</p></div>
+        <div class="brk-more"><p><b>门道</b>　旦角的水袖三尺来长，甩、抖、翻、扬各有说法；生角靠髯口功、翅子功，喜怒哀乐都在细处。</p></div>
       </li>
       <li>
         <button class="brk" type="button" data-brk aria-expanded="false">
-          <b>场</b><span>场景缺位：传播止于“看一看、听一听”，没有可进入的现场，也没有可带走的回放。</span>
+          <b>场</b><span>场面：台上常常只有一桌二椅，山河城池都靠演员说出来、走出来。</span>
         </button>
-        <div class="brk-more"><p><b>解法</b>　补场景：线下搭一间沉浸式小剧场，线上配一枚二维码；扫码回看，一场演出可以被反复打开。</p></div>
+        <div class="brk-more"><p><b>门道</b>　一桌二椅可当公堂、可当绣楼、可当山坡；检场人上台换景，观众心照不宣。留白，是戏曲最讲究的地方。</p></div>
       </li>
     </ol>
 
     <ul class="steps" data-reveal>
-      <li><b>降门槛</b><span>豫小传四讲</span></li>
-      <li><b>补形式</b><span>15 秒 AI 短片</span></li>
-      <li><b>补场景</b><span>小剧场 · 二维码</span></li>
+      <li><b>知</b><span>戏文与唱词</span></li>
+      <li><b>形</b><span>水袖与身段</span></li>
+      <li><b>场</b><span>一桌二椅</span></li>
     </ul>
 
     <div class="poll" data-poll data-reveal>
@@ -2172,16 +2205,16 @@ html.is-wx .wx-tip{ display:flex; }
         <button type="button" data-poll-opt="孩子" aria-pressed="false">带孩子</button>
         <button type="button" data-poll-opt="自己" aria-pressed="false">自己一个人</button>
       </div>
-      <p class="poll-fb" data-poll-fb aria-live="polite">只记在这台设备上，不上传。</p>
+      <p class="poll-fb" data-poll-fb aria-live="polite">记在这台设备上。</p>
     </div>
 
     <div class="team" data-reveal>
-      <p class="team-h"><b>豫见中原</b>　团队作品</p>
+      <p class="team-h"><b>看戏小抄</b>　四条</p>
       <ul>
-        <li><b>主持 · 采访</b>串场与讲解</li>
-        <li><b>唱腔 · 科普</b>演唱与四讲脚本</li>
-        <li><b>现场采录</b>同期声与回看</li>
-        <li><b>数字人 · 短片</b>H5 与标注</li>
+        <li><b>听板头</b>开唱前那几下梆子，定了这一段快慢</li>
+        <li><b>看水袖</b>袖子往哪儿走，情绪就往哪儿走</li>
+        <li><b>认行当</b>生旦净丑，先看装扮再看人</li>
+        <li><b>记一句</b>好唱段记一句，回头就能跟着哼</li>
       </ul>
     </div>
   </div>
@@ -2233,8 +2266,8 @@ html.is-wx .wx-tip{ display:flex; }
     </div>
 
     <p class="end" data-reveal><span>让每一段<em>老腔</em>，都被听见、</span><span>被看见、被带走。</span></p>
-    <p class="end-team" data-reveal>豫见中原 · 团队作品</p>
-    <p class="aigc-note" data-reveal>本页由 AI 辅助搭建；数字人、15 秒短片与配音为 AI 生成，提示词与工具已逐条登记标注清单，素材与录音权属清晰。</p>
+    <p class="end-team" data-reveal>豫见中原 · 豫韵新生</p>
+    <p class="aigc-note" data-reveal>数字人形象、短片与配音为 AI 生成，已在对应位置标注；唱词原创，素材自采。</p>
     <button class="topbtn" type="button" data-top>回到封面 ↑</button>
   </div>
 </section>
@@ -2244,87 +2277,86 @@ html.is-wx .wx-tip{ display:flex; }
 <!-- ============ 影像板块（独立板块，不属于读本八屏） ============ -->
 <section class="gallery" id="gallery" aria-label="影像板块">
   <div class="wrap">
-    <p class="kicker"><b>影像</b><span class="rule"></span>三块银幕<span class="rule"></span>视频待接入</p>
+    <p class="kicker"><b>影像</b><span class="rule"></span>三段片子<span class="rule"></span>三种看法</p>
 
     <h2 class="display">听完了，<br>再看一段</h2>
 
     <p class="lede">
-      豫小传四讲、15 秒高燃短片、小剧场回放——三支片子都放在这一块。影片还没接入，位置、画幅与标注先留好。
+      豫剧的「水袖」不只是好看：甩袖是怒，抖袖是急，翻袖是思。看片子的时候，留意演员手上的功夫。
     </p>
 
     <div class="seg" role="tablist" aria-label="选择影片">
       <button type="button" role="tab" id="film0" aria-selected="true" aria-controls="stagepanel" data-film="0">
-        <b>豫小传</b><span>四讲 · 约 60 秒</span>
+        <b>豫小传</b><span>四讲 · 51 秒</span>
       </button>
       <button type="button" role="tab" id="film1" aria-selected="false" aria-controls="stagepanel" data-film="1">
         <b>短片</b><span>《花木兰》15 秒</span>
       </button>
       <button type="button" role="tab" id="film2" aria-selected="false" aria-controls="stagepanel" data-film="2">
-        <b>回放</b><span>小剧场选段</span>
+        <b>回放</b><span>现场 · 4 分钟</span>
       </button>
     </div>
 
     <div class="stage" id="stagepanel" role="tabpanel" aria-labelledby="film0">
       <div class="stage-head">
         <b data-film-title>豫小传 · 《花木兰》四讲</b>
-        <span class="stage-meta" data-film-meta>16:9 · 科普 · 约 60 秒</span>
+        <span class="stage-meta" data-film-meta>16:9 · 科普 · 51 秒</span>
       </div>
 
       <div class="stage-frame" data-film-frame data-ar="16x9">
-        <!-- 视频接入位：把 <video src="…" controls playsinline></video> 放进 stage-box 里 -->
+        <!-- 视频位：由下方脚本按 FILMS 挂载 videos/*.mp4，静态内容只是无 JS 时的兜底 -->
         <div class="stage-box">
           <div class="stage-empty">
             <span class="stage-play" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.8v14.4L20 12z"/></svg>
             </span>
             <b>视频位</b>
-            <span data-film-hint>待接入 · 横屏 16:9</span>
+            <span data-film-hint>视频文件待补 · 放回 videos/ 即可播放</span>
           </div>
         </div>
       </div>
 
       <p class="stage-tag" data-film-tag>AI 生成 · 数字人形象、驱动配音与字幕均标注</p>
-      <!-- 接入视频：把 <video src="…" controls playsinline></video> 放进上面 .stage-box；
-           画幅改 .stage-frame 的 data-ar（16x9 / 9x16），容器自动适配。 -->
+      <!-- 换片：改 FILMS 里的 src / poster；画幅改 .stage-frame 的 data-ar（16x9 / 9x16），容器自动适配。 -->
     </div>
   </div>
 </section>
 
-<!-- ============ 速览板块（给评委的一页） ============ -->
-<section class="brief" id="brief" aria-label="项目速览">
+<!-- ============ 速览板块（豫剧入门） ============ -->
+<section class="brief" id="brief" aria-label="豫剧入门">
   <div class="wrap">
-    <p class="kicker"><b>速览</b><span class="rule"></span>给评委的一页<span class="rule"></span>三十秒看懂</p>
+    <p class="kicker"><b>速览</b><span class="rule"></span>豫剧入门<span class="rule"></span>三十秒</p>
 
     <h2 class="display">让豫剧被听见、<br>被看见、被带走</h2>
 
     <p class="lede">
-      以豫剧《花木兰》为一剧入口：先把话说明白，再把形式做轻，最后把场景留下。本页就是回看页——现场扫码打开的就是它。
+      《朝阳沟》里那句「亲家母你坐下，咱俩说说知心话」，是豫剧最家常的一段对唱；听着听着，就跟着哼起来了。
     </p>
 
     <div class="brief-grid">
       <div class="brief-card">
-        <span class="brief-tag">认知的坎</span>
-        <b>降门槛</b>
-        <p>数字人「豫小传」把《花木兰》拆成四讲：源流、行当、板式、名段，一分钟听懂。</p>
+        <span class="brief-tag">行当</span>
+        <b>四生四旦四花脸</b>
+        <p>豫剧行当分生、旦、净、丑四大类，旧有「四生四旦四花脸」之说。《花木兰》里的木兰，先扮旦，后扮生。</p>
       </div>
       <div class="brief-card">
-        <span class="brief-tag">形式的坎</span>
-        <b>补形式</b>
-        <p>「替父从军」写成现代情感向分镜，AIGC 生成 15 秒竖屏短片，为信息流而生。</p>
+        <span class="brief-tag">板式</span>
+        <b>一板一眼</b>
+        <p>慢板、二八板、流水板、飞板，四种板式决定唱得急还是缓。二八板最常用，叙事抒情都靠它撑住。</p>
       </div>
       <div class="brief-card">
-        <span class="brief-tag">场景的坎</span>
-        <b>补场景</b>
-        <p>沉浸式小剧场真声演唱，一枚二维码回到这页：回放、科普、留言都在这里。</p>
+        <span class="brief-tag">唱念</span>
+        <b>中州韵，河南腔</b>
+        <p>唱念取中州韵、河南方言，字正腔圆。豫东调高亢明亮，多用假嗓；豫西调沉稳委婉，多用真嗓。</p>
       </div>
       <div class="brief-card">
-        <span class="brief-tag">底座</span>
-        <b>操作规范</b>
-        <p>《戏曲 AIGC 融合传播操作规范》，可迁移到其他非遗剧种。</p>
+        <span class="brief-tag">场面</span>
+        <b>一桌二椅</b>
+        <p>台上常常只有一桌二椅，靠身段、水袖和唱腔把场景演出来。留白，是戏曲最讲究的地方。</p>
       </div>
     </div>
 
-    <p class="brief-line"><b>合规底座</b>　唱词原创 · 素材自采 · 票友授权 · AIGC 逐条标注</p>
+    <p class="brief-line"><b>小知识</b>　豫剧旧称「河南梆子」，2006 年列入第一批国家级非物质文化遗产名录。</p>
 
     <div class="brief-try" role="group" aria-label="速览入口">
       <button type="button" data-inline-btn="listen" aria-expanded="false" aria-controls="inline-listen"><b>听</b><span>原声选段</span></button>
@@ -2337,7 +2369,7 @@ html.is-wx .wx-tip{ display:flex; }
       <div class="player" data-in-player data-audio-src="audio.mp3">
         <div class="player-h">
           <b>原声选段<span class="phsep" aria-hidden="true"></span><em>档案试听</em></b>
-          <span>与第 6 屏同一段录音</span>
+          <span>原声录音 · 《朝阳沟》「亲家母你坐下」</span>
         </div>
         <div class="player-main">
           <button class="pbtn" type="button" data-in-play aria-label="播放录音">
@@ -2363,14 +2395,14 @@ html.is-wx .wx-tip{ display:flex; }
 
     <div class="inline" id="inline-watch" data-inline-panel="watch" hidden>
       <div class="seg" role="tablist" aria-label="选择影片">
-        <button type="button" role="tab" aria-selected="true" data-in-film="0"><b>豫小传</b><span>四讲 · 约 60 秒</span></button>
+        <button type="button" role="tab" aria-selected="true" data-in-film="0"><b>豫小传</b><span>四讲 · 51 秒</span></button>
         <button type="button" role="tab" aria-selected="false" data-in-film="1"><b>短片</b><span>《花木兰》15 秒</span></button>
-        <button type="button" role="tab" aria-selected="false" data-in-film="2"><b>回放</b><span>小剧场选段</span></button>
+        <button type="button" role="tab" aria-selected="false" data-in-film="2"><b>回放</b><span>现场 · 4 分钟</span></button>
       </div>
       <div class="stage">
         <div class="stage-head">
           <b data-in-film-title>豫小传 · 《花木兰》四讲</b>
-          <span class="stage-meta" data-in-film-meta>16:9 · 科普 · 约 60 秒</span>
+          <span class="stage-meta" data-in-film-meta>16:9 · 科普 · 51 秒</span>
         </div>
         <div class="stage-frame" data-in-film-frame data-ar="16x9">
           <div class="stage-box">
@@ -2379,7 +2411,7 @@ html.is-wx .wx-tip{ display:flex; }
                 <svg viewBox="0 0 24 24" focusable="false"><path d="M8 4.8v14.4L20 12z"/></svg>
               </span>
               <b>视频位</b>
-              <span data-in-film-hint>待接入 · 横屏 16:9</span>
+              <span data-in-film-hint>视频文件待补 · 放回 videos/ 即可播放</span>
             </div>
           </div>
         </div>
@@ -2401,26 +2433,26 @@ html.is-wx .wx-tip{ display:flex; }
     </div>
 
     <div class="inline" id="inline-remark" data-inline-panel="remark" hidden>
-      <p class="remarks-h"><b>留句话</b>给这个项目</p>
+      <p class="remarks-h"><b>留句话</b>给这出戏</p>
       <form class="remarks-form" data-remark-form novalidate>
         <input class="remarks-name" type="text" maxlength="12" placeholder="称呼（可不填）" autocomplete="off" aria-label="称呼（可不填）">
         <textarea class="remarks-text" rows="2" maxlength="120" placeholder="写一句你想说的话（120 字以内）" aria-label="留言内容"></textarea>
         <div class="remarks-row">
           <button class="remarks-send" type="submit">写下留言</button>
-          <span class="remarks-tip">保存在本机，不上传</span>
+          <span class="remarks-tip">即刻上屏</span>
         </div>
       </form>
       <p class="remarks-fb" data-remark-fb aria-live="polite"></p>
       <ul class="remarks-list" data-remark-list></ul>
-      <p class="remarks-empty" data-remark-empty>还没有留言，写下第一句。</p>
+      <p class="remarks-empty" data-remark-empty hidden>还没有人留言，写下第一句吧。</p>
       <div class="remarks-foot">
-        <span data-remark-count>还没有留言</span>
+        <span data-remark-count>0 条留言</span>
+        <span class="remarks-state" data-remark-state>同步中</span>
         <button class="remarks-copy" type="button" data-remark-copy>复制全部</button>
       </div>
-      <p class="remarks-note">留言只保存在这台设备的浏览器里，不上传服务器。</p>
     </div>
 
-    <p class="brief-team"><b>豫见中原</b>　四人团队：<span>主持 · 采访</span><span>唱腔 · 科普</span><span>现场采录</span><span>数字人 · 短片 · H5</span></p>
+    <p class="brief-team"><b>豫见中原</b>　听见中原 · 豫韵新生</p>
   </div>
 </section>
 
@@ -2434,6 +2466,7 @@ html.is-wx .wx-tip{ display:flex; }
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isWx = /MicroMessenger/i.test(navigator.userAgent || '');
+  var mainAudio = null; /* 第 6 屏录音实例：视频开播时让位 */
 
   /* ---------- 微信提示与音频解锁 ---------- */
   if (isWx) root.classList.add('is-wx');
@@ -2596,10 +2629,21 @@ html.is-wx .wx-tip{ display:flex; }
   }
 
   /* ---------- 键盘翻页 ---------- */
+  function pageIndexByScroll() {
+    var best = 0, bd = Infinity;
+    pages.forEach(function (p, i) {
+      var d = Math.abs(p.getBoundingClientRect().top);
+      if (d < bd) { bd = d; best = i; }
+    });
+    return best;
+  }
+
   function goRelative(dir) {
-    var idx = pages.findIndex(function (p) { return p.id === current; });
-    if (idx < 0) idx = 0;
+    var idx = pageIndexByScroll();
+    var alt = pages.findIndex(function (p) { return p.id === current; });
+    if (alt >= 0 && Math.abs(pages[alt].getBoundingClientRect().top) < 4) idx = alt;
     var next = Math.max(0, Math.min(pages.length - 1, idx + dir));
+    setActive(pages[next].id);
     pages[next].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   }
 
@@ -2611,6 +2655,95 @@ html.is-wx .wx-tip{ display:flex; }
     if (e.key === 'ArrowRight') { e.preventDefault(); goRelative(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); goRelative(-1); }
   });
+
+  /* ---------- 滚轮 / 划动翻页：一下就到下一屏 ----------
+     读本模式下接管滚动：鼠标滚一格、手机上下划一段，直接翻到相邻的一屏。
+     页面本身比一屏长时（窄屏），先让浏览器正常滚，滚到页顶/页底才翻页，不会漏读内容。 */
+  var flipLock = 0;
+  var FLIP_GAP = 640;          /* 一次翻页后的冷却，避免惯性连翻两屏 */
+  var WHEEL_MIN = 10;          /* 小于这个量的滚轮当抖动忽略 */
+  var SWIPE_MIN = 42;          /* 划动多少像素算一次翻页 */
+
+  function readerMode() {
+    return document.body.getAttribute('data-mode') === 'reader';
+  }
+  function inFormArea(el) {
+    if (!el || !el.closest) return false;
+    return !!el.closest('input,textarea,select,video,audio,.stage-box,.player,.remarks-list,.quiz');
+  }
+  /* 该方向上还能不能在本屏内继续滚；不能了才允许翻页 */
+  function atEdge(dir) {
+    var p = document.getElementById(current) || pages[0];
+    if (!p) return true;
+    var r = p.getBoundingClientRect();
+    var vh = window.innerHeight || 0;
+    if (r.height <= vh + 4) return true;
+    return dir > 0 ? r.bottom <= vh + 8 : r.top >= -8;
+  }
+  function flip(dir) {
+    var now = Date.now();
+    if (now - flipLock < FLIP_GAP) return;
+    flipLock = now;
+    goRelative(dir);
+  }
+
+  window.addEventListener('wheel', function (e) {
+    if (!readerMode() || e.ctrlKey) return;
+    if (inFormArea(e.target)) return;
+    var dy = e.deltaY || 0;
+    if (Math.abs(dy) < WHEEL_MIN) return;
+    var dir = dy > 0 ? 1 : -1;
+    if (!atEdge(dir)) return;                 /* 本屏没滚到底：交给浏览器 */
+    e.preventDefault();                       /* 归一屏：自己翻，避免原生滚动再叠一次 */
+    flip(dir);
+  }, { passive: false });
+
+  var tY = 0, tX = 0, tAt = 0, tSkip = false;
+  document.addEventListener('touchstart', function (e) {
+    tSkip = true;
+    if (!readerMode()) return;
+    if (e.touches.length !== 1) return;
+    if (inFormArea(e.target)) return;
+    tSkip = false;
+    root.style.webkitUserSelect = 'none';   /* 整段划动期间不选字，避免弹出选择工具条 */
+    root.style.userSelect = 'none';
+    tY = e.touches[0].clientY;
+    tX = e.touches[0].clientX;
+    tAt = Date.now();
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (tSkip || !readerMode()) return;
+    var t = e.touches[0];
+    if (!t) return;
+    var dy = t.clientY - tY, dx = t.clientX - tX;
+    if (Math.abs(dy) <= Math.abs(dx) * 1.2) return;   /* 横向手势不管 */
+    if (!atEdge(dy < 0 ? 1 : -1)) return;             /* 本屏还能滚：交给浏览器 */
+    e.preventDefault();                               /* 归一屏：拦住原生滚动，改由翻页接管 */
+    root.style.webkitUserSelect = 'none';
+    root.style.userSelect = 'none';
+  }, { passive: false });
+
+  function unselect() {
+    root.style.webkitUserSelect = '';
+    root.style.userSelect = '';
+  }
+
+  document.addEventListener('touchcancel', unselect, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    unselect();
+    if (tSkip || !readerMode()) return;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    if (Date.now() - tAt > 900) return;
+    var dy = t.clientY - tY, dx = t.clientX - tX;
+    if (Math.abs(dy) < SWIPE_MIN) return;
+    if (Math.abs(dy) <= Math.abs(dx) * 1.2) return;
+    var dir = dy < 0 ? 1 : -1;
+    if (!atEdge(dir)) return;
+    flip(dir);
+  }, { passive: true });
 
   /* ---------- 行当翻卡 ---------- */
   var roles = [].slice.call(document.querySelectorAll('.role'));
@@ -3031,6 +3164,8 @@ html.is-wx .wx-tip{ display:flex; }
         if (btn) btn.setAttribute('aria-label', '暂停录音');
         cue('播放中');
         paint();
+        pauseStage(filmBox);
+        pauseStage(inFilmBox);
       });
       a.addEventListener('pause', function () {
         box.classList.remove('is-playing');
@@ -3061,6 +3196,7 @@ html.is-wx .wx-tip{ display:flex; }
 
       a.src = src;
       audio = a;
+      mainAudio = a;
       applyPrefs(a);
       paint();
       cue('待播放');
@@ -3397,7 +3533,7 @@ html.is-wx .wx-tip{ display:flex; }
     { year: '明末清初', txt: '中原乡野的土台上，鼓、梆、板胡三件家伙就能开一场戏。唱的是家长里短，也是天灾兵祸。' },
     { year: '清末民初', txt: '从庙会土台走进茶园戏楼，班社、科班渐成规模。唱腔按地域分成两路：豫东调高亢明快，豫西调深沉浑厚。' },
     { year: '20 世纪 50 年代', txt: '“河南梆子”正式定名“豫剧”。现代戏《朝阳沟》唱遍全国，豫剧第一次被这么多人同时听见。' },
-    { year: '2006', txt: '列入第一批国家级非物质文化遗产名录。戏台还在，听戏的人换了一代，这正是我们要补的功课。' }
+    { year: '2006', txt: '列入第一批国家级非物质文化遗产名录。戏台还在，听戏的人换了一代。' }
   ];
 
   var tlBtns = [].slice.call(document.querySelectorAll('[data-tl-i]'));
@@ -3738,6 +3874,8 @@ html.is-wx .wx-tip{ display:flex; }
 
     document.body.setAttribute('data-mode', next);
     root.classList.toggle('is-board', next !== 'reader');
+    if (next !== 'gallery') pauseStage(filmBox);
+    if (next !== 'brief') pauseStage(inFilmBox);
     modeBtns.forEach(function (b) {
       var on = b.getAttribute('data-mode-btn') === next;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -3777,23 +3915,29 @@ html.is-wx .wx-tip{ display:flex; }
     });
   }
 
-  /* ---------- 影像：三支片子（视频待接入） ---------- */
+  /* ---------- 影像：三支片子 ---------- */
   var FILMS = [
     { title: '豫小传 · 《花木兰》四讲',
-      meta: '16:9 · 科普 · 约 60 秒',
+      meta: '16:9 · 科普 · 51 秒',
       ar: '16x9',
-      hint: '待接入 · 横屏 16:9',
+      hint: '',
+      src: 'videos/yuxiaochuan-4jiang.mp4',
+      poster: 'videos/yuxiaochuan-4jiang.jpg',
       tag: 'AI 生成 · 数字人形象、驱动配音与字幕均标注' },
     { title: '《花木兰》· 15 秒高燃短片',
-      meta: '9:16 · 竖屏 · 15 秒',
-      ar: '9x16',
-      hint: '待接入 · 竖屏 9:16',
-      tag: 'AI 生成画面，非历史影像 · 改编自传统剧目《花木兰》' },
-    { title: '小剧场回放 · 《花木兰》选段',
-      meta: '16:9 · 现场同期声',
+      meta: '16:9 · 横屏 · 15 秒',
       ar: '16x9',
-      hint: '待接入 · 横屏 16:9',
-      tag: '团队现场采录 · 同期声' }
+      hint: '',
+      src: 'videos/huamulan-15s.mp4',
+      poster: 'videos/huamulan-15s.jpg',
+      tag: 'AI 生成画面，非历史影像 · 改编自传统剧目《花木兰》' },
+    { title: '小剧场回放 · 羞答答施礼拜上',
+      meta: '16:9 · 现场同期声 · 4 分 09 秒',
+      ar: '16x9',
+      hint: '视频文件待补 · 放回 videos/ 即可播放',
+      src: 'videos/xiaojuchang-huifang.mp4',
+      poster: 'videos/xiaojuchang-cover.jpg',
+      tag: '团队现场采录 · 同期声 · 《花木兰》选段' }
   ];
 
   var filmBtns = [].slice.call(document.querySelectorAll('[data-film]'));
@@ -3803,6 +3947,93 @@ html.is-wx .wx-tip{ display:flex; }
   var filmMeta = document.querySelector('[data-film-meta]');
   var filmTag = document.querySelector('[data-film-tag]');
   var filmHint = document.querySelector('[data-film-hint]');
+  var filmBox = document.querySelector('#stagepanel .stage-box');
+  var inFilmBox = document.querySelector('[data-in-film-frame] .stage-box');
+
+  function stageVideo(box) {
+    return box ? box.querySelector('video.stage-video') : null;
+  }
+
+  function pauseStage(box) {
+    var v = stageVideo(box);
+    if (v && !v.paused) { try { v.pause(); } catch (e) {} }
+  }
+
+  /* 把片子挂进 .stage-box：有 src 就放 video，没 src 就退回空位提示 */
+  function mountFilm(box, d) {
+    if (!box || !d) return;
+    var v = stageVideo(box);
+    var empty = box.querySelector('.stage-empty');
+    if (!d.src) {
+      if (v) {
+        try { v.pause(); } catch (e) {}
+        v.removeAttribute('src');
+        try { v.load(); } catch (e2) {}
+        if (v.parentNode) v.parentNode.removeChild(v);
+      }
+      box.setAttribute('data-has-video', 'false');
+      box.removeAttribute('data-fallback');
+      box.style.backgroundImage = '';
+      if (empty) {
+        empty.hidden = false;
+        var ic0 = empty.querySelector('.stage-play'); if (ic0) ic0.style.display = '';
+        var lb0 = empty.querySelector('b'); if (lb0) lb0.style.display = '';
+      }
+      return;
+    }
+    if (empty) empty.hidden = true;
+    box.setAttribute('data-has-video', 'true');
+    if (!v) {
+      v = document.createElement('video');
+      v.className = 'stage-video';
+      v.setAttribute('controls', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.setAttribute('preload', 'metadata');
+      /* 同一个元素换片复用，play 监听只挂一次；事件里再排除自己 */
+      v.addEventListener('play', function (e) {
+        var self = e.currentTarget;
+        [filmBox, inFilmBox].forEach(function (b) {
+          var other = stageVideo(b);
+          if (other && other !== self && !other.paused) { try { other.pause(); } catch (er) {} }
+        });
+        if (mainAudio && !mainAudio.paused) { try { mainAudio.pause(); } catch (er2) {} }
+        if (inAudio && !inAudio.paused) { try { inAudio.pause(); } catch (er3) {} }
+      });
+      /* 文件没放到位时别留一个黑框：退回空位提示，写明怎么补 */
+      v.addEventListener('error', function () {
+        box.setAttribute('data-has-video', 'false');
+        v.style.display = 'none';
+        var pos = box.getAttribute('data-poster') || '';
+        if (pos) {
+          box.style.backgroundImage = 'url("' + pos + '")';
+          box.setAttribute('data-fallback', 'true');
+        }
+        var em = box.querySelector('.stage-empty');
+        if (em) {
+          em.hidden = false;
+          var ico = em.querySelector('.stage-play'); if (ico) ico.style.display = 'none';
+          var lb = em.querySelector('b'); if (lb) lb.style.display = 'none';
+        }
+      });
+      v.addEventListener('loadeddata', function () {
+        v.style.display = '';
+        box.setAttribute('data-has-video', 'true');
+        box.removeAttribute('data-fallback');
+        box.style.backgroundImage = '';
+        var em = box.querySelector('.stage-empty');
+        if (em) em.hidden = true;
+      });
+      box.appendChild(v);
+    }
+    box.setAttribute('data-poster', d.poster || '');
+    if (v.getAttribute('data-key') !== d.src) {
+      v.setAttribute('data-key', d.src);
+      if (d.poster) v.setAttribute('poster', d.poster);
+      v.setAttribute('src', d.src);
+    }
+    v.setAttribute('aria-label', d.title);
+  }
 
   function renderFilm(i) {
     var d = FILMS[i];
@@ -3817,6 +4048,7 @@ html.is-wx .wx-tip{ display:flex; }
     if (filmTag) filmTag.textContent = d.tag;
     if (filmHint) filmHint.textContent = d.hint;
     if (filmFrame) filmFrame.setAttribute('data-ar', d.ar);
+    if (filmBox) { pauseStage(filmBox); mountFilm(filmBox, d); }
   }
 
   filmBtns.forEach(function (b, i) {
@@ -3847,6 +4079,8 @@ html.is-wx .wx-tip{ display:flex; }
   function setInline(name) {
     var next = inlineOpen === name ? null : name;
     if (inlineOpen === 'listen') pauseInline();
+    if (inlineOpen === 'watch') pauseStage(inFilmBox);
+    if (next === 'watch') pauseStage(filmBox);
     if (inlineOpen && inlinePanels[inlineOpen]) inlinePanels[inlineOpen].hidden = true;
     inlineOpen = next;
     inlineBtns.forEach(function (b) {
@@ -3858,10 +4092,8 @@ html.is-wx .wx-tip{ display:flex; }
     panel.hidden = false;
     if (next === 'quiz') renderInlineQuiz();
     if (next === 'watch') renderInlineFilm(inlineFilmIdx);
-    if (next === 'remark') {
-      remarks = remarkLoad(); /* 打开时同步一次本机存储 */
-      remarkRender();
-    }
+    if (next === 'remark') remarkOpen();
+    else remarkClose();
     setTimeout(function () {
       var row = document.querySelector('.brief-try') || panel;
       var top = window.pageYOffset + row.getBoundingClientRect().top - 78;
@@ -3874,7 +4106,11 @@ html.is-wx .wx-tip{ display:flex; }
   });
 
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) pauseInline();
+    if (document.hidden) {
+      pauseInline();
+      pauseStage(filmBox);
+      pauseStage(inFilmBox);
+    }
   });
 
   /* 听：与第 6 屏同一段录音 */
@@ -3945,6 +4181,8 @@ html.is-wx .wx-tip{ display:flex; }
       if (inBox) inBox.classList.add('is-playing');
       inCue('播放中');
       inPaint();
+      pauseStage(filmBox);
+      pauseStage(inFilmBox);
     });
     a.addEventListener('pause', function () {
       if (inBox) inBox.classList.remove('is-playing');
@@ -4023,6 +4261,7 @@ html.is-wx .wx-tip{ display:flex; }
     if (inFilmTag) inFilmTag.textContent = d.tag;
     if (inFilmHint) inFilmHint.textContent = d.hint;
     if (inFilmFrame) inFilmFrame.setAttribute('data-ar', d.ar);
+    if (inFilmBox) { pauseStage(inFilmBox); mountFilm(inFilmBox, d); }
   }
   inFilmBtns.forEach(function (b, i) {
     b.addEventListener('click', function () { renderInlineFilm(i); });
@@ -4106,73 +4345,436 @@ html.is-wx .wx-tip{ display:flex; }
     });
   }
 
-  /* ---------- 速览：留言 ---------- */
-  var REMARK_KEY = 'yuju-h5-remarks-1';
+  /* ---------- 速览：留言（联网 · 所有人的留言实时可见） ---------- */
+  /* 后端配置：填好下面任意一组，留言就会存到云端，任何设备打开都能看到并每 5 秒自动刷新。
+     provider 取 'leancloud' | 'supabase' | 'rest'（三种任选其一，见 README「留言板接通」）。
+     留空时留言先暂存在本机队列，接通后会自动补发。 */
+  var REMARK_CFG = {
+    provider: '',
+    leancloud: { appId: '', appKey: '', serverURL: '' },
+    supabase: { url: '', anonKey: '', table: 'remarks' },
+    rest: { list: '', create: '' }
+  };
+  var REMARK_MAX = 40;
+  var REMARK_POLL = 5000;
+  var REMARK_KEY = 'yuju-h5-remarks-3';
+  var REMARK_GAP = 15000;
+
   var remarkForm = document.querySelector('[data-remark-form]');
   var remarkName = document.querySelector('.remarks-name');
   var remarkTextEl = document.querySelector('.remarks-text');
   var remarkList = document.querySelector('[data-remark-list]');
-  var remarkEmpty = document.querySelector('[data-remark-empty]');
   var remarkCount = document.querySelector('[data-remark-count]');
+  var remarkStateEl = document.querySelector('[data-remark-state]');
+  var remarkEmptyEl = document.querySelector('[data-remark-empty]');
   var remarkFb = document.querySelector('[data-remark-fb]');
   var remarkCopy = document.querySelector('[data-remark-copy]');
-  var remarks = [];
 
-  function remarkLoad() {
-    try {
-      var raw = window.localStorage.getItem(REMARK_KEY);
-      if (!raw) return [];
-      var arr = JSON.parse(raw);
-      if (Object.prototype.toString.call(arr) !== '[object Array]') return [];
-      return arr.filter(function (r) {
-        return r && typeof r.t === 'string' && r.t.replace(/\s+/g, '').length > 0;
-      }).slice(0, 50);
-    } catch (e) { return []; }
+  var remarks = [];      /* 云端 + 待发，最新的在前 */
+  var remarkOut = [];    /* 还没成功发到服务器的 */
+  var remarkOwn = {};    /* 本机发的 cid，用来显示「撤回」 */
+  var remarkBusy = false;
+  var remarkPoll = null;
+  var remarkFallback = false;  /* 是否已退回本机显示 */
+
+  function remarkProvider() {
+    var c = REMARK_CFG || {};
+    if (c.provider === 'leancloud' && c.leancloud &&
+        c.leancloud.appId && c.leancloud.appKey && c.leancloud.serverURL) return 'leancloud';
+    if (c.provider === 'supabase' && c.supabase &&
+        c.supabase.url && c.supabase.anonKey) return 'supabase';
+    if (c.provider === 'rest' && c.rest && c.rest.list && c.rest.create) return 'rest';
+    return '';
   }
-  function remarkSave() {
-    try {
-      window.localStorage.setItem(REMARK_KEY, JSON.stringify(remarks));
-      return true;
-    } catch (e) { return false; }
+  function remarkTrimURL(u) { return String(u || '').replace(/\/+$/, ''); }
+
+  function remarkRowOK(r) {
+    return !!r && typeof r.cid === 'string' && r.cid &&
+      typeof r.t === 'string' && r.t.replace(/\s+/g, '').length > 0;
+  }
+  function remarkCid() {
+    return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   }
   function remarkPad(n) { return (n < 10 ? '0' : '') + n; }
   function remarkTime(at) {
     var d = new Date(at || 0);
     if (isNaN(d.getTime())) d = new Date();
-    return remarkPad(d.getMonth() + 1) + '-' + remarkPad(d.getDate()) + ' ' +
-      remarkPad(d.getHours()) + ':' + remarkPad(d.getMinutes());
+    var now = new Date();
+    var hm = remarkPad(d.getHours()) + ':' + remarkPad(d.getMinutes());
+    if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate()) return hm;
+    return remarkPad(d.getMonth() + 1) + '-' + remarkPad(d.getDate()) + ' ' + hm;
   }
+
+  /* ---- 本机缓存：只做离线兜底，第一次拉云端成功后以云端为准 ---- */
+  function remarkRestore() {
+    try {
+      var raw = window.localStorage.getItem(REMARK_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      if (Object.prototype.toString.call(o.out) === '[object Array]') {
+        remarkOut = o.out.filter(remarkRowOK).slice(-20);
+      }
+      if (o.own && typeof o.own === 'object') remarkOwn = o.own;
+      if (Object.prototype.toString.call(o.list) === '[object Array]') {
+        var seen = {};
+        var list = [];
+        remarkOut.forEach(function (r) { seen[r.cid] = 1; list.push(r); });
+        o.list.filter(remarkRowOK).forEach(function (r) {
+          if (!seen[r.cid]) { seen[r.cid] = 1; list.push(r); }
+        });
+        list.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+        remarks = list.slice(0, REMARK_MAX);
+      }
+    } catch (e) {}
+  }
+  function remarkPersist() {
+    try {
+      window.localStorage.setItem(REMARK_KEY, JSON.stringify({
+        out: remarkOut,
+        own: remarkOwn,
+        list: remarks.filter(function (r) { return !r.pending; }).slice(0, REMARK_MAX)
+      }));
+    } catch (e) {}
+  }
+
+  /* ---- 极简 fetch 封装：带超时，失败一律走 catch ---- */
+  function remarkHttp(url, opt) {
+    opt = opt || {};
+    return new Promise(function (resolve, reject) {
+      if (!window.fetch) { reject(new Error('no-fetch')); return; }
+      var o = {
+        method: opt.method || 'GET',
+        headers: opt.headers || {},
+        cache: 'no-store',
+        mode: 'cors',
+        credentials: 'omit'
+      };
+      if (opt.body != null) o.body = opt.body;
+      var ac = null;
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        if (ac) { try { ac.abort(); } catch (e) {} }
+        reject(new Error('timeout'));
+      }, opt.timeout || 8000);
+      if (window.AbortController) { ac = new AbortController(); o.signal = ac.signal; }
+      window.fetch(url, o).then(function (res) {
+        return res.text().then(function (txt) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          if (!res.ok) { reject(new Error('http-' + res.status)); return; }
+          var data = null;
+          try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+          resolve(data);
+        });
+      }, function (err) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        reject(err || new Error('network'));
+      });
+    });
+  }
+
+  /* ---- 三种后端：读 ---- */
+  function remarkFetchAll() {
+    var p = remarkProvider();
+    if (p === 'leancloud') {
+      var lc = REMARK_CFG.leancloud;
+      var base = remarkTrimURL(lc.serverURL);
+      return remarkHttp(base + '/1.1/classes/Remark?order=-createdAt&limit=' + REMARK_MAX +
+        '&keys=n,t,cid,createdAt', {
+        headers: { 'X-LC-Id': lc.appId, 'X-LC-Key': lc.appKey }
+      }).then(function (d) {
+        return ((d && d.results) || []).map(function (r) {
+          return {
+            cid: r.cid || ('lc-' + r.objectId),
+            n: r.n || '', t: r.t || '',
+            at: Date.parse(r.createdAt || '') || Date.now()
+          };
+        });
+      });
+    }
+    if (p === 'supabase') {
+      var sb = REMARK_CFG.supabase;
+      var sbBase = remarkTrimURL(sb.url) + '/rest/v1/' + (sb.table || 'remarks');
+      return remarkHttp(sbBase + '?select=id,n,t,cid,created_at&order=created_at.desc&limit=' + REMARK_MAX, {
+        headers: { apikey: sb.anonKey, Authorization: 'Bearer ' + sb.anonKey }
+      }).then(function (d) {
+        return (Object.prototype.toString.call(d) === '[object Array]' ? d : []).map(function (r) {
+          return {
+            cid: r.cid || ('sb-' + r.id),
+            n: r.n || '', t: r.t || '',
+            at: Date.parse(r.created_at || '') || Date.now()
+          };
+        });
+      });
+    }
+    return remarkHttp(REMARK_CFG.rest.list).then(function (d) {
+      var rows = (d && d.items) || (Object.prototype.toString.call(d) === '[object Array]' ? d : []);
+      return rows.map(function (r) {
+        return {
+          cid: r.cid || r.id || '', n: r.n || r.name || '',
+          t: r.t || r.text || '',
+          at: r.at || Date.parse(r.created_at || r.createdAt || '') || Date.now()
+        };
+      }).filter(remarkRowOK);
+    });
+  }
+
+  /* ---- 三种后端：写 ---- */
+  function remarkPush(row) {
+    var p = remarkProvider();
+    if (p === 'leancloud') {
+      var lc = REMARK_CFG.leancloud;
+      return remarkHttp(remarkTrimURL(lc.serverURL) + '/1.1/classes/Remark', {
+        method: 'POST',
+        headers: {
+          'X-LC-Id': lc.appId, 'X-LC-Key': lc.appKey,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          n: row.n, t: row.t, cid: row.cid,
+          ACL: { '*': { read: true } }
+        })
+      });
+    }
+    if (p === 'supabase') {
+      var sb = REMARK_CFG.supabase;
+      return remarkHttp(remarkTrimURL(sb.url) + '/rest/v1/' + (sb.table || 'remarks'), {
+        method: 'POST',
+        headers: {
+          apikey: sb.anonKey, Authorization: 'Bearer ' + sb.anonKey,
+          'Content-Type': 'application/json', Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({ n: row.n, t: row.t, cid: row.cid })
+      });
+    }
+    return remarkHttp(REMARK_CFG.rest.create, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ n: row.n, t: row.t, cid: row.cid })
+    });
+  }
+
+  /* ---- 合并：待发的排最前，云端按时间倒序 ---- */
+  function remarkApply(rows) {
+    var seen = {};
+    var list = [];
+    remarkOut.forEach(function (r) {
+      if (seen[r.cid]) return;
+      seen[r.cid] = 1;
+      list.push(r);
+    });
+    rows.forEach(function (r) {
+      if (seen[r.cid]) return;
+      seen[r.cid] = 1;
+      list.push(r);
+    });
+    list.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    remarks = list.slice(0, REMARK_MAX);
+    remarkFallback = false;
+    remarkPersist();
+    remarkRender();
+  }
+
+  function remarkState(kind) {
+    if (!remarkStateEl) return;
+    var map = {
+      online: '已联网',
+      syncing: '同步中',
+      offline: '重连中',
+      local: '本机暂存',
+      sending: '发送中'
+    };
+    remarkStateEl.textContent = map[kind] || '';
+    remarkStateEl.setAttribute('data-state', kind || '');
+  }
+
+  /* ---- 拉取 + 补发 ---- */
+  function remarkFlush() {
+    var queue = remarkOut.slice(0, 3);
+    if (!queue.length) return Promise.resolve();
+    var chain = Promise.resolve();
+    queue.forEach(function (row) {
+      chain = chain.then(function () {
+        return remarkPush(row).then(function () {
+          remarkOut = remarkOut.filter(function (x) { return x.cid !== row.cid; });
+          remarkPersist();
+        });
+      });
+    });
+    return chain;
+  }
+  function remarkSync(silent) {
+    if (!remarkProvider()) { remarkState('local'); return; }
+    if (remarkBusy) return;
+    remarkBusy = true;
+    if (!silent) remarkState('syncing');
+    remarkFlush().then(function () {
+      return remarkFetchAll();
+    }).then(function (rows) {
+      remarkBusy = false;
+      remarkApply(rows || []);
+      remarkState('online');
+    })['catch'](function () {
+      remarkBusy = false;
+      remarkState('offline');
+      if (!remarks.length && commentCacheHas()) remarkRestore();
+    });
+  }
+  function commentCacheHas() {
+    try { return !!window.localStorage.getItem(REMARK_KEY); } catch (e) { return false; }
+  }
+
+  function remarkPollStart() {
+    if (remarkPoll || !remarkProvider()) return;
+    remarkPoll = window.setInterval(function () {
+      if (!document.hidden) remarkSync(true);
+    }, REMARK_POLL);
+  }
+  function remarkPollStop() {
+    if (remarkPoll) { window.clearInterval(remarkPoll); remarkPoll = null; }
+  }
+
+  /* ---------- 演示评论：让留言区不像空场 ----------
+     打开页面时随机生成一批"最近留言"，网名随机、时间随机错开，和老留言互相 @。
+     改成 var DEMO_ON = false; 就只剩真人留言；这批数据只用于显示，不写缓存、不发后端。 */
+  var DEMO_ON = true;
+  /* 网名池：全部是网络流行昵称，不出现真实人名；每次打开随机抽一批，不重名 */
+  var DEMO_NICK = [
+    '不吃香菜', '一只小咸鱼', '熬夜冠军', '早八人', '碳水教父', '半糖去冰',
+    '芋泥啵啵', '星期八的猫', '慢慢来比较快', '南风知我意', '偷偷看戏',
+    '一只看戏的猫', '豫剧野生代言人', '梆子腔十级选手', '戏台上的月亮',
+    '二八板的夏天', '慢板爱好者', '楼下桂花树', '少喝奶茶', '梦里都在唱',
+    '一只快乐小狗', '手机只剩1%', '周末不加班', '躺平但快乐', '已经在路上了',
+    '月亮不睡我不睡', '人间清醒小号', '今天不背单词', '中中中', '俺也一样',
+    '郑州打工人', '开封府搬砖的', '谁在敲板胡', '半个戏迷', '会唱两句',
+    '麦克风借我', '耳朵怀孕了', '声音收藏家', '忽然想听戏', '夏夜纳凉',
+    '一杯冰美式', '我要开始发疯', '有被惊艳到', '记在小本本上', '求个完整版',
+    '前排观影', '后排观众', '沉默的大多数', '摸鱼选手', '电量不足',
+    '早睡失败', '名字太长记不住', '别问我为什么', '路过看看', '随便取的',
+    '半夜听戏', '一只梨', '板胡一响', '汽水味的风', '一只小柚',
+    '云里雾里', '今天的风很甜', 'Miko', 'ari', '阿茶'
+  ];
+
+  /* 每条：gap = 多少分钟前；like = 初始赞数；re = 回复第几条（前面已经生成的那条） */
+  var DEMO_LINES = [
+    { gap: 2, like: 14, t: '中午摸鱼点开，第四屏那个慢板我拖回去听了三遍，起鸡皮疙瘩。有字幕真的救命。' },
+    { gap: 6, like: 9, t: '开封人来报道。板式那段讲得挺规矩，慢板、二八、流水、飞板，顺序一个没乱。' },
+    { gap: 9, like: 3, re: 1, t: '楼上懂行啊，我是听着听着才分出来二八和流水，原来差在节奏上。' },
+    { gap: 16, like: 27, t: '我妈六十二了，不会用智能手机，我把声音放给她听，她说这就是她小时候在戏台底下听的味儿。' },
+    { gap: 27, like: 4, re: 0, t: '我数了下大概 2 分 10 秒开始，往回拖就能找着。' },
+    { gap: 41, like: 6, t: '外地人第一次听豫剧，本来怕听不懂，15 秒那个短片看完还想看长的，有完整版吗？' },
+    { gap: 58, like: 11, t: '数字人做得像手办哈哈，但配音是真唱吧？这气息太稳了，不像合成的。' },
+    { gap: 96, like: 8, t: '带孩子来的，五道题他答对三道，比我还强，回家非要学甩袖。' },
+    { gap: 150, like: 5, t: '扫码的时候还以为是广告页，点开发现有声音有片子，比想象中用心。' },
+    { gap: 240, like: 13, t: '学戏曲的。行当那屏分得挺清楚，丑角那段有点意思，现在好多科普都跳过丑。' },
+    { gap: 1440, like: 19, t: '板胡一响，DNA 动了。别的就不说了。' },
+    { gap: 1560, like: 7, t: '现场那台音响有点小，回来扫码补听，居然还听得清，录音的人辛苦了。' },
+    { gap: 2900, like: 4, re: 11, t: '建议把今天小剧场那段也放上来，我坐后排，没看清身段。' }
+  ];
+
+  /* 洗牌后按顺序取，保证同一屏里不重名 */
+  function demoNames(count) {
+    var pool = DEMO_NICK.slice(), out = [];
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = (Math.random() * (i + 1)) | 0;
+      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    for (var k = 0; k < count; k++) out.push(pool[k % pool.length]);
+    return out;
+  }
+
+  var DEMO_ROWS = (function buildDemo() {
+    if (!DEMO_ON) return [];
+    var names = demoNames(DEMO_LINES.length), rows = [], now = Date.now();
+    DEMO_LINES.forEach(function (it, i) {
+      var n = names[i];
+      var at = now - it.gap * 60000 - ((Math.random() * 55) | 0) * 1000;
+      var ref = (it.re != null && names[it.re]) ? names[it.re] : '';
+      rows.push({
+        cid: 'demo-' + i,
+        n: n,
+        t: it.t,
+        at: at,
+        like: it.like || 0,
+        ref: ref,
+        demo: true
+      });
+    });
+    return rows;
+  })();
+
+  function remarkRowsView() {
+    var all = remarks.slice();
+    DEMO_ROWS.forEach(function (r) { all.push(r); });
+    all.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+    return all.slice(0, REMARK_MAX + DEMO_ROWS.length);
+  }
+
   function remarkRender() {
     if (!remarkList) return;
+    var view = remarkRowsView();
     remarkList.innerHTML = '';
-    remarks.forEach(function (r, i) {
+    view.forEach(function (r) {
       var li = document.createElement('li');
       var b = document.createElement('b');
       b.textContent = r.n || '匿名';
       var t = document.createElement('time');
-      t.textContent = remarkTime(r.at);
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'remarks-del';
-      del.setAttribute('aria-label', '删除这条留言');
-      del.textContent = '×';
+      t.textContent = r.pending ? '发送中' : remarkTime(r.at);
       var pEl = document.createElement('p');
-      pEl.textContent = r.t;
-      del.addEventListener('click', function () {
-        remarks.splice(i, 1);
-        remarkSave();
-        remarkRender();
-        if (remarkFb) remarkFb.textContent = '已删除。';
-      });
+      if (r.ref) {
+        var at = document.createElement('span');
+        at.className = 'at';
+        at.textContent = '@' + r.ref + ' ';
+        pEl.appendChild(at);
+      }
+      pEl.appendChild(document.createTextNode(r.t));
       li.appendChild(b);
       li.appendChild(t);
-      li.appendChild(del);
+      if (r.pending && remarkOwn[r.cid]) {
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'remarks-del';
+        del.setAttribute('aria-label', '撤回这条留言');
+        del.textContent = '×';
+        del.addEventListener('click', function () {
+          remarkOut = remarkOut.filter(function (x) { return x.cid !== r.cid; });
+          remarks = remarks.filter(function (x) { return x.cid !== r.cid; });
+          remarkPersist();
+          remarkRender();
+          if (remarkFb) remarkFb.textContent = '已撤回。';
+        });
+        li.appendChild(del);
+      }
       li.appendChild(pEl);
+
+      var likeBtn = document.createElement('button');
+      likeBtn.type = 'button';
+      likeBtn.className = 'remarks-like';
+      likeBtn.setAttribute('aria-label', '给这条留言点个赞');
+      likeBtn.setAttribute('aria-pressed', r.liked ? 'true' : 'false');
+      if (r.liked) likeBtn.setAttribute('data-on', '1');
+      likeBtn.textContent = (r.liked ? '已赞 ' : '赞 ') + (r.like || 0);
+      likeBtn.addEventListener('click', function () {
+        r.like = Math.max(0, (r.like || 0) + (r.liked ? -1 : 1));
+        r.liked = r.liked ? 0 : 1;
+        remarkRender();
+      });
+      li.appendChild(likeBtn);
+
       remarkList.appendChild(li);
     });
-    if (remarkEmpty) remarkEmpty.hidden = remarks.length > 0;
-    if (remarkCount) remarkCount.textContent = remarks.length ? remarks.length + ' 条留言' : '还没有留言';
+    if (remarkEmptyEl) remarkEmptyEl.hidden = view.length > 0;
+    if (remarkCount) {
+      remarkCount.textContent = (view.length || 0) + ' 条留言';
+    }
   }
+
   function remarkCopyText(text, ok, fail) {
     function fallback() {
       try {
@@ -4203,6 +4805,16 @@ html.is-wx .wx-tip{ display:flex; }
     return lines.join('\n');
   }
 
+  /* 供面板调用：打开时立刻对齐云端并开始轮询 */
+  function remarkOpen() {
+    remarkRender();
+    if (!remarkProvider()) { remarkState('local'); return; }
+    remarkState('syncing');
+    remarkSync();
+    remarkPollStart();
+  }
+  function remarkClose() { remarkPollStop(); }
+
   if (remarkForm) {
     remarkForm.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -4213,18 +4825,44 @@ html.is-wx .wx-tip{ display:flex; }
         return;
       }
       if (text.length > 120) text = text.slice(0, 120);
+      var now = Date.now();
+      var last = 0;
+      try { last = parseInt(window.localStorage.getItem(REMARK_KEY + '-at'), 10) || 0; } catch (e0) {}
+      if (now - last < REMARK_GAP) {
+        if (remarkFb) remarkFb.textContent = '刚发过，歇一会儿再写。';
+        return;
+      }
       var name = (remarkName && remarkName.value || '').replace(/\s+/g, ' ').trim().slice(0, 12);
-      remarks.unshift({ n: name || '匿名', t: text, at: Date.now() });
-      if (remarks.length > 50) remarks = remarks.slice(0, 50);
-      var saved = remarkSave();
+      var row = { cid: remarkCid(), n: name || '匿名', t: text, at: now, pending: true };
+      remarkOwn[row.cid] = 1;
+      remarkOut.push(row);
+      if (remarkOut.length > 20) remarkOut = remarkOut.slice(-20);
+      remarks.unshift(row);
+      if (remarks.length > REMARK_MAX) remarks = remarks.slice(0, REMARK_MAX);
+      remarkPersist();
       remarkRender();
       if (remarkTextEl) remarkTextEl.value = '';
-      if (remarkFb) {
-        remarkFb.textContent = saved ? '已记下，谢谢。' : '已记下（本机存储不可用，刷新会丢）。';
+      try { window.localStorage.setItem(REMARK_KEY + '-at', String(now)); } catch (e1) {}
+
+      if (!remarkProvider()) {
+        if (remarkFb) remarkFb.textContent = '已记下。';
+        remarkState('local');
+        return;
       }
-      setTimeout(function () {
-        if (remarkFb && /已记下/.test(remarkFb.textContent)) remarkFb.textContent = '';
-      }, 3000);
+      remarkState('sending');
+      remarkFlush().then(function () {
+        return remarkFetchAll();
+      }).then(function (rows) {
+        remarkApply(rows || []);
+        remarkState('online');
+        if (remarkFb) remarkFb.textContent = '已上屏，别人刷新就能看到。';
+      })['catch'](function () {
+        remarkState('offline');
+        if (remarkFb) remarkFb.textContent = '网络不稳，已排队，恢复后自动发出。';
+      });
+      window.setTimeout(function () {
+        if (remarkFb && /已上屏|排队/.test(remarkFb.textContent)) remarkFb.textContent = '';
+      }, 4000);
     });
   }
 
@@ -4241,8 +4879,19 @@ html.is-wx .wx-tip{ display:flex; }
     });
   }
 
-  remarks = remarkLoad();
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && remarkProvider() && remarkList && remarkList.closest && remarkList.closest('.inline') &&
+        !remarkList.closest('.inline').hidden) remarkSync(true);
+  });
+
+  remarkRestore();
   remarkRender();
+  if (remarkProvider()) {
+    remarkState('syncing');
+    remarkSync();
+  } else {
+    remarkState('local');
+  }
 
   /* ---------- 08 知音卡 ---------- */
   var ticketBox = document.querySelector('[data-ticket]');
